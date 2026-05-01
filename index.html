@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Points – Financial Gamification UI</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== SCREEN SELECTOR ===================== -->
+  <nav class="tab-bar">
+    <button class="tab active" data-screen="screen1">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+      Milestone
+    </button>
+    <button class="tab" data-screen="screen2">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 3h-8l-2 4h12z"/><circle cx="12" cy="15" r="3"/></svg>
+      Market
+    </button>
+    <button class="tab" data-screen="screen3">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Power-Up
+    </button>
+  </nav>
+
+  <!-- ===================== SCREEN 1 – Financial Milestone ===================== -->
+  <section id="screen1" class="phone-frame active">
+    <div class="screen milestone-screen">
+      <canvas id="confettiCanvas"></canvas>
+
+      <div class="milestone-content">
+        <!-- Top bar -->
+        <div class="top-bar">
+          <div class="top-bar-left">
+            <div class="streak-pill">
+              <span class="streak-fire">🔥</span>
+              <span>12 Day Streak</span>
+            </div>
+          </div>
+          <div class="pts-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M6 12h12"/></svg>
+            320 PTS
+          </div>
+        </div>
+
+        <!-- Hero illustration area -->
+        <div class="hero-area">
+          <div class="hero-glow"></div>
+          <div class="jar-illustration">
+            <!-- Jar SVG -->
+            <svg viewBox="0 0 140 180" width="140" height="180">
+              <!-- Jar body -->
+              <rect x="25" y="55" width="90" height="100" rx="18" fill="#E8F5E9" stroke="#B7E4C7" stroke-width="2"/>
+              <rect x="35" y="45" width="70" height="18" rx="6" fill="#fff" stroke="#B7E4C7" stroke-width="2"/>
+              <!-- Coins in jar -->
+              <ellipse cx="55" cy="130" rx="14" ry="5" fill="#FFD700" opacity="0.9"/>
+              <ellipse cx="75" cy="125" rx="14" ry="5" fill="#FFC107" opacity="0.9"/>
+              <ellipse cx="65" cy="118" rx="14" ry="5" fill="#FFD700"/>
+              <ellipse cx="80" cy="112" rx="14" ry="5" fill="#FFE082"/>
+              <ellipse cx="58" cy="108" rx="12" ry="4" fill="#FFC107"/>
+              <ellipse cx="72" cy="103" rx="12" ry="4" fill="#FFD700"/>
+              <!-- Growing plant -->
+              <line x1="70" y1="100" x2="70" y2="50" stroke="#2D6A4F" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="56" cy="68" rx="14" ry="9" fill="#52B788" transform="rotate(-25 56 68)"/>
+              <ellipse cx="84" cy="62" rx="14" ry="9" fill="#40916C" transform="rotate(25 84 62)"/>
+              <ellipse cx="70" cy="48" rx="11" ry="8" fill="#2D6A4F" transform="rotate(5 70 48)"/>
+              <!-- Sparkles -->
+              <circle cx="30" cy="40" r="2.5" fill="#52B788" opacity="0.5"/>
+              <circle cx="110" cy="50" r="2" fill="#52B788" opacity="0.4"/>
+              <circle cx="115" cy="80" r="3" fill="#B7E4C7" opacity="0.5"/>
+              <path d="M20 70l3-3 3 3-3 3z" fill="#FFD700" opacity="0.6"/>
+              <path d="M120 35l2-2 2 2-2 2z" fill="#FFD700" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div class="milestone-title-block">
+          <h1 class="milestone-title">Savings Streak:</h1>
+          <h1 class="milestone-title-accent">ACTIVATE!</h1>
+        </div>
+
+        <!-- Reward card -->
+        <div class="reward-card">
+          <div class="reward-icon-box">
+            <span class="reward-emoji">🍔</span>
+            <div class="reward-check">
+              <svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="9" fill="#16A34A"/><path d="M6 10.5l2.5 2.5 5.5-5.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+          <div class="reward-text-col">
+            <span class="reward-primary">Fast Food Skip #3</span>
+            <span class="reward-secondary">GPS Verified</span>
+          </div>
+          <div class="reward-indexo-pill">€0.80 → INDEXO</div>
+        </div>
+
+        <!-- Points hero -->
+        <div class="points-hero">
+          <span class="points-plus">+</span>
+          <span class="points-big">50</span>
+          <span class="points-unit">POINTS</span>
+        </div>
+
+        <!-- Title achievement -->
+        <div class="achievement-card">
+          <div class="achievement-left">
+            <span class="achievement-medal">🏅</span>
+            <div>
+              <span class="achievement-label">Frugal Master Title</span>
+              <div class="achievement-pips">
+                <span class="pip filled"></span>
+                <span class="pip filled"></span>
+                <span class="pip filled"></span>
+                <span class="pip filled"></span>
+                <span class="pip filled"></span>
+              </div>
+            </div>
+          </div>
+          <span class="achievement-badge">5/5 Achieved</span>
+        </div>
+
+        <!-- CTA -->
+        <button class="cta-primary" onclick="showScreen('screen2')">
+          Sweet! Continue
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 2 – Point Exchange Market ===================== -->
+  <section id="screen2" class="phone-frame">
+    <div class="screen market-screen">
+      <!-- Header -->
+      <div class="market-header">
+        <div>
+          <span class="market-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+          </span>
+          <h2 class="market-heading">Points Market</h2>
+          <p class="market-sub">Convert points into real value</p>
+        </div>
+        <div class="balance-chip">
+          <span class="balance-chip-label">Your Balance</span>
+          <span class="balance-chip-value">14,200</span>
+          <span class="balance-chip-unit">PTS</span>
+        </div>
+      </div>
+
+      <div class="market-body">
+        <!-- Card A: Pension -->
+        <div class="mkt-card">
+          <div class="mkt-card-header">
+            <div class="mkt-icon pension-ic">
+              <svg viewBox="0 0 48 48" width="40" height="40">
+                <circle cx="24" cy="24" r="22" fill="#D8F3DC"/>
+                <rect x="14" y="24" width="20" height="14" rx="6" fill="#52B788"/>
+                <ellipse cx="24" cy="24" rx="10" ry="4" fill="#B7E4C7"/>
+                <circle cx="24" cy="18" r="5" fill="#2D6A4F"/>
+                <text x="24" y="21" text-anchor="middle" fill="#fff" font-size="6" font-weight="800">IDX</text>
+                <ellipse cx="24" cy="13" rx="2.5" ry="4" fill="#52B788"/>
+              </svg>
+            </div>
+            <span class="mkt-badge green-bg">Retirement</span>
+          </div>
+          <h3 class="mkt-card-title">Cash-In for Retirement</h3>
+          <div class="mkt-conversion">
+            <div class="mkt-from">
+              <span class="mkt-val">2,500</span>
+              <span class="mkt-label">POINTS</span>
+            </div>
+            <div class="mkt-arrow-wrap">
+              <svg width="40" height="24"><path d="M6 12h24" stroke="#16A34A" stroke-width="2" stroke-linecap="round"/><path d="M24 6l6 6-6 6" stroke="#16A34A" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="mkt-to">
+              <span class="mkt-val accent">€2.50</span>
+              <span class="mkt-label">to PENSION</span>
+            </div>
+          </div>
+          <button class="mkt-btn filled">Redeem Now</button>
+        </div>
+
+        <!-- Card B: Fee Waiver -->
+        <div class="mkt-card">
+          <div class="mkt-card-header">
+            <div class="mkt-icon fee-ic">
+              <svg viewBox="0 0 48 48" width="40" height="40">
+                <circle cx="24" cy="24" r="22" fill="#EDE9FE"/>
+                <rect x="10" y="16" width="28" height="18" rx="4" fill="#7C3AED"/>
+                <rect x="10" y="22" width="28" height="5" fill="#5B21B6"/>
+                <circle cx="32" cy="30" r="3" fill="#FFD700"/>
+                <line x1="8" y1="38" x2="40" y2="10" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="mkt-badge purple-bg">Savings</span>
+          </div>
+          <h3 class="mkt-card-title">Fee Waiver</h3>
+          <div class="mkt-conversion">
+            <div class="mkt-from">
+              <span class="mkt-val">1,000</span>
+              <span class="mkt-label">POINTS</span>
+            </div>
+            <div class="mkt-arrow-wrap">
+              <svg width="40" height="24"><path d="M6 12h24" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"/><path d="M24 6l6 6-6 6" stroke="#7C3AED" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="mkt-to">
+              <span class="mkt-val purple">Waive €1.00</span>
+              <span class="mkt-label">MONTHLY FEE</span>
+            </div>
+          </div>
+          <button class="mkt-btn outlined">Activate</button>
+        </div>
+
+        <!-- Recent -->
+        <div class="recent-block">
+          <h4 class="recent-heading">Recent Redemptions</h4>
+          <div class="recent-row">
+            <div class="recent-dot green"></div>
+            <span class="recent-txt">€2.50 → INDEXO Pension</span>
+            <span class="recent-time">Apr 28</span>
+          </div>
+          <div class="recent-row">
+            <div class="recent-dot purple"></div>
+            <span class="recent-txt">Fee Waiver Activated</span>
+            <span class="recent-time">Apr 15</span>
+          </div>
+          <div class="recent-row">
+            <div class="recent-dot green"></div>
+            <span class="recent-txt">€5.00 → INDEXO Pension</span>
+            <span class="recent-time">Mar 30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SCREEN 3 – Power-Up Modal ===================== -->
+  <section id="screen3" class="phone-frame">
+    <div class="screen powerup-screen">
+      <!-- Blurred challenge BG -->
+      <div class="blurred-bg">
+        <div class="bg-fake-header">Challenge a Friend</div>
+        <div class="bg-fake-sub">Think you're the smartest?</div>
+        <div class="bg-vs-row">
+          <div class="bg-avatar av1">
+            <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#B7E4C7"/><circle cx="24" cy="18" r="8" fill="#52B788"/><ellipse cx="24" cy="38" rx="14" ry="10" fill="#52B788"/></svg>
+          </div>
+          <div class="bg-vs-badge">VS</div>
+          <div class="bg-avatar av2">
+            <svg width="48" height="48" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#DBEAFE"/><circle cx="24" cy="18" r="8" fill="#60A5FA"/><ellipse cx="24" cy="38" rx="14" ry="10" fill="#60A5FA"/></svg>
+          </div>
+        </div>
+        <div class="bg-fake-btn">Challenge Now</div>
+        <div class="bg-share-row">
+          <div class="bg-share"></div>
+          <div class="bg-share"></div>
+          <div class="bg-share"></div>
+          <div class="bg-share"></div>
+        </div>
+      </div>
+
+      <!-- Dark overlay -->
+      <div class="modal-overlay">
+        <div class="modal-card">
+          <!-- Handle -->
+          <div class="modal-handle"></div>
+
+          <!-- Header row -->
+          <div class="modal-top">
+            <div>
+              <h2 class="modal-title">Boost Your Battle?</h2>
+              <p class="modal-subtitle">Power up before the fight</p>
+            </div>
+            <div class="modal-pts-chip">
+              <span class="modal-pts-val">750</span>
+              <span class="modal-pts-u">PTS</span>
+            </div>
+          </div>
+
+          <!-- Boost options -->
+          <div class="boost-options">
+            <!-- Boost 1 -->
+            <label class="boost-option" id="boost1">
+              <input type="checkbox" class="boost-check" data-cost="100" />
+              <div class="boost-body">
+                <div class="boost-ic fire">
+                  <svg viewBox="0 0 40 40" width="36" height="36">
+                    <circle cx="20" cy="20" r="19" fill="#FFF7ED"/>
+                    <path d="M20 6c-1 5-4 9-4 14a8 8 0 0016 0c0-5-3-9-4-14-1 3-3 5-4 5s-3-2-4-5z" fill="#F97316"/>
+                    <path d="M20 16c-0.5 2.5-2 4.5-2 7a4 4 0 008 0c0-2.5-1.5-4.5-2-7-.5 1.5-1.5 2.5-2 2.5s-1.5-1-2-2.5z" fill="#FBBF24"/>
+                  </svg>
+                </div>
+                <div class="boost-text">
+                  <span class="boost-title">Double Stakes (2x)</span>
+                  <span class="boost-detail">Battle for <strong>200 PTS</strong></span>
+                  <span class="boost-detail sub">Win: 200 / Lose: 40</span>
+                </div>
+                <div class="boost-price">
+                  <span class="boost-price-val">100</span>
+                  <span class="boost-price-u">PTS</span>
+                </div>
+                <div class="boost-toggle">
+                  <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                </div>
+              </div>
+            </label>
+
+            <!-- Boost 2 -->
+            <label class="boost-option" id="boost2">
+              <input type="checkbox" class="boost-check" data-cost="150" />
+              <div class="boost-body">
+                <div class="boost-ic shield">
+                  <svg viewBox="0 0 40 40" width="36" height="36">
+                    <circle cx="20" cy="20" r="19" fill="#F0FDF4"/>
+                    <path d="M20 4L8 10v8c0 7 5 13 12 16 7-3 12-9 12-16v-8L20 4z" fill="#52B788"/>
+                    <path d="M20 8L12 12v6c0 5 3.5 10 8 12 4.5-2 8-7 8-12v-6L20 8z" fill="#1B4332"/>
+                    <path d="M16 20l3 3 5-6" stroke="#FFD700" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="boost-text">
+                  <span class="boost-title">Streak Shield</span>
+                  <span class="boost-detail">Protect your <strong>12-day</strong> streak</span>
+                  <span class="boost-detail sub">If you lose, streak stays safe</span>
+                </div>
+                <div class="boost-price">
+                  <span class="boost-price-val">150</span>
+                  <span class="boost-price-u">PTS</span>
+                </div>
+                <div class="boost-toggle">
+                  <div class="toggle-track"><div class="toggle-thumb"></div></div>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Summary -->
+          <div class="modal-summary" id="costSummary">
+            <span class="summary-label">Total Cost</span>
+            <span class="summary-val" id="totalCost">0 PTS</span>
+          </div>
+
+          <!-- CTAs -->
+          <button class="cta-primary battle-cta" id="battleBtn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Start Battle
+          </button>
+          <button class="cta-ghost">Continue with 100 PTS stakes (No Boosts)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
